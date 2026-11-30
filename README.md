@@ -1,3 +1,4 @@
+<img width="960" height="400" alt="panduan-developer-mode" src="https://github.com/user-attachments/assets/c8505b10-06f7-4e24-9f4a-e53dab0a20e8" />
 # ErdeQuick - Isi Form Otomatis 1 Klik
 
 ## Download & Cara Pasang (Chrome / Edge)
