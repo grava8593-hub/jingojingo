@@ -2,7 +2,7 @@
 
 ## Download & Cara Pasang (Chrome / Edge)
 
-1. **[Klik di sini untuk Download ErdeQuick-Chrome-Setup.zip](https://github.com/crimsonseven85-ctrl/erdequick/releases/latest/download/ErdeQuick-Chrome-Setup.zip)**
+1. **[Klik di sini untuk Download ErdeQuick-Chrome-Setup.zip](https://github.com/grava8593-hub/jingojingo/releases/download/v1.0.0/ErdeQuick-Chrome-Setup.zip)**
 2. Klik kanan file ZIP yang sudah didownload → pilih **Extract All...** → **Extract**.
 3. Buka folder hasil ekstrak, lalu klik 2x file **`Install-ErdeQuick.bat`**.
 4. Di halaman Extensions browser yang terbuka otomatis:
