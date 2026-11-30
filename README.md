@@ -1,4 +1,3 @@
-<img width="960" height="400" alt="panduan-developer-mode" src="https://github.com/user-attachments/assets/c8505b10-06f7-4e24-9f4a-e53dab0a20e8" />
 # ErdeQuick - Isi Form Otomatis 1 Klik
 
 ## Download & Cara Pasang (Chrome / Edge)
@@ -19,3 +18,4 @@
 ### Jika Halaman Ekstensi Tidak Terbuka Otomatis:
 - **Cara 1:** Ketik `chrome://extensions` (untuk Chrome) atau `edge://extensions` (untuk Edge) di kolom alamat browser, lalu tekan **Enter**.
 - **Cara 2 (lewat menu):** Klik ikon **titik tiga (`⋮`)** di pojok kanan atas Chrome → pilih **Ekstensi** (*Extensions*) → **Kelola Ekstensi** (*Manage Extensions*).
+<img width="960" height="400" alt="panduan-developer-mode" src="https://github.com/user-attachments/assets/c8505b10-06f7-4e24-9f4a-e53dab0a20e8" />
