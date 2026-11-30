@@ -3,11 +3,18 @@
 ## Download & Cara Pasang (Chrome / Edge)
 
 1. **[Klik di sini untuk Download ErdeQuick-Chrome-Setup.zip](https://github.com/grava8593-hub/jingojingo/releases/download/v1.0.0/ErdeQuick-Chrome-Setup.zip)**
-2. Klik kanan file ZIP yang sudah didownload → pilih **Extract All...** → **Extract**.
+2. Klik kanan file ZIP yang sudah didownload → pilih **Extract All...** (*Ekstrak Semua...*) → **Extract**.
 3. Buka folder hasil ekstrak, lalu klik 2x file **`Install-ErdeQuick.bat`**.
-4. Di halaman Extensions browser yang terbuka otomatis:
-   - Nyalakan **Developer mode** (pojok kanan atas).
-   - Klik **Load unpacked** → tekan **`Ctrl + V`** lalu **Enter** *(atau seret folder `ErdeQuick` ke halaman browser)*.
-5. Klik ikon puzzle di pojok kanan atas browser → **Pin** ErdeQuick (atau tekan **`Alt + Q`** kapan saja).
+4. Di halaman Ekstensi browser yang terbuka otomatis:
+   - Nyalakan **Mode developer** / **Developer mode** (saklar di pojok kanan atas).
+   - Klik **Muat yang belum dibuka paketnya** / **Load unpacked** (pojok kiri atas).
+   - Tekan **`Ctrl + V`** lalu **Enter** *(atau langsung seret folder `ErdeQuick` ke halaman browser)*.
+5. Klik ikon puzzle (🧩) di pojok kanan atas browser → **Pin** ErdeQuick (atau tekan **`Alt + Q`** kapan saja).
 
-> File ZIP bekas download boleh dihapus setelah terpasang
+> File ZIP bekas download boleh dihapus setelah terpasang.
+
+---
+
+### Jika Halaman Ekstensi Tidak Terbuka Otomatis:
+- **Cara 1:** Ketik `chrome://extensions` (untuk Chrome) atau `edge://extensions` (untuk Edge) di kolom alamat browser, lalu tekan **Enter**.
+- **Cara 2 (lewat menu):** Klik ikon **titik tiga (`⋮`)** di pojok kanan atas Chrome → pilih **Ekstensi** (*Extensions*) → **Kelola Ekstensi** (*Manage Extensions*).
