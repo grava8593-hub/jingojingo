@@ -344,6 +344,9 @@
           return norm(p.filter(Boolean).join(" "));
         }
         function setVal(el, val) {
+          el.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+          el.dispatchEvent(new MouseEvent("mouseup", { bubbles: true }));
+          try { el.click(); } catch (e) {}
           try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
           el.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
           var pr = el.tagName === "SELECT" ? window.HTMLSelectElement.prototype : window.HTMLInputElement.prototype;
@@ -356,6 +359,7 @@
           catch (e) { el.dispatchEvent(new Event("input", { bubbles: true })); }
           el.dispatchEvent(new KeyboardEvent("keyup", { bubbles: true, key: "a" }));
           el.dispatchEvent(new Event("change", { bubbles: true }));
+          try { el.blur(); } catch (e) {}
           el.dispatchEvent(new FocusEvent("blur", { bubbles: true }));
           el.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
         }
@@ -410,7 +414,7 @@
           }
           var inputs = Array.from(root.querySelectorAll("input:not([type=hidden]):not([type=submit]):not([type=button]):not([type=checkbox]):not([type=radio])")).filter(isVis);
           var selects = Array.from(root.querySelectorAll("select")).filter(isVis);
-          var count = 0, cap = null;
+          var count = 0, cap = null, filledEls = [];
           inputs.forEach(function (el) {
             var c = ctxOf(el);
             if (!c) return;
@@ -427,7 +431,7 @@
             else if (/\b(nama rekening|nama sesuai rekening|sesuai rekening|account name|pemilik rekening|atas nama|full name|fullname)\b/.test(c)) v = prof.accountName || "";
             else if (!/\b(nama|name)\b/.test(c) && /\b(nomor rekening|no rekening|no rek|rekening bank|account number|acc no|accno|rekening)\b/.test(c)) v = prof.accountNumber || "";
             else if (/\b(nama bank|bank)\b/.test(c)) v = prof.bankName || "";
-            if (v) { setVal(el, v); count++; }
+            if (v) { setVal(el, v); filledEls.push([el, v]); count++; }
           });
           selects.forEach(function (sel) {
             var c = ctxOf(sel);
@@ -453,6 +457,10 @@
                 count++;
               }
             });
+          }
+          if (filledEls.length > 0) {
+            await new Promise(function (res) { setTimeout(res, 60); });
+            filledEls.forEach(function (pair) { setVal(pair[0], pair[1]); });
           }
           if (cap) {
             cap.scrollIntoView({ behavior: "smooth", block: "center" });
