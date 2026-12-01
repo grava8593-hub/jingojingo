@@ -344,24 +344,34 @@
           return norm(p.filter(Boolean).join(" "));
         }
         function setVal(el, val) {
+          try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+          el.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
           var pr = el.tagName === "SELECT" ? window.HTMLSelectElement.prototype : window.HTMLInputElement.prototype;
           var ds = Object.getOwnPropertyDescriptor(pr, "value");
           if (ds && ds.set) ds.set.call(el, val);
           else el.value = val;
-          el.dispatchEvent(new Event("input", { bubbles: true }));
+          if (el._valueTracker) el._valueTracker.setValue("");
+          el.dispatchEvent(new KeyboardEvent("keydown", { bubbles: true, key: "a" }));
+          try { el.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText", data: String(val) })); }
+          catch (e) { el.dispatchEvent(new Event("input", { bubbles: true })); }
+          el.dispatchEvent(new KeyboardEvent("keyup", { bubbles: true, key: "a" }));
           el.dispatchEvent(new Event("change", { bubbles: true }));
-          el.dispatchEvent(new Event("blur", { bubbles: true }));
+          el.dispatchEvent(new FocusEvent("blur", { bubbles: true }));
+          el.dispatchEvent(new FocusEvent("focusout", { bubbles: true }));
         }
         function fmtWa(raw, el) {
           var c = (raw || "").replace(/[^\d+]/g, "");
           if (!c) return "";
-          var ct = norm((el.parentElement && el.parentElement.innerText) || "");
+          var grp = el.closest(".input-group,.form-group,.field,tr") || el.parentElement;
+          var ct = norm((grp && grp.innerText) || "");
           var pv = norm((el.previousElementSibling && el.previousElementSibling.innerText) || "");
-          if (ct.indexOf("62") !== -1 || pv.indexOf("62") !== -1) {
+          var ph = (el.placeholder || "").trim();
+          if (ct.indexOf("62") !== -1 || pv.indexOf("62") !== -1 || /^8\d*/.test(ph)) {
             if (c.indexOf("+62") === 0) return c.slice(3);
             if (c.indexOf("62") === 0) return c.slice(2);
             if (c.indexOf("0") === 0) return c.slice(1);
           }
+          if (c.indexOf("+62") === 0) return "0" + c.slice(3);
           return c;
         }
         function isEw(b) {
@@ -395,7 +405,7 @@
               var lb = tr.id ? root.querySelector('label[for="' + CSS.escape(tr.id) + '"]') : null;
               if (lb) lb.click(); else tr.click();
               tr.dispatchEvent(new Event("change", { bubbles: true }));
-              await new Promise(function (res) { setTimeout(res, 90); });
+              await new Promise(function (res) { setTimeout(res, 180); });
             }
           }
           var inputs = Array.from(root.querySelectorAll("input:not([type=hidden]):not([type=submit]):not([type=button]):not([type=checkbox]):not([type=radio])")).filter(isVis);
